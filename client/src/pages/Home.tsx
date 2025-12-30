@@ -282,7 +282,7 @@ export default function Home() {
         <div className="container">
           <div className="max-w-3xl">
             <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight">
-              Votre Appartement Transformé
+              Un coliving écologique & cosy, au Mans
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               Découvrez l'implantation complète de votre projet immobilier,
@@ -335,13 +335,9 @@ export default function Home() {
                 Concept
               </h3>
               <p className="text-foreground leading-relaxed mb-4">
-                Chaque chambre sera transformée en un petit studio indépendant
-                et autonome, maximisant la flexibilité de l'appartement.
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Que ce soit pour une utilisation personnelle (suite parentale,
-                bureau, chambre d'amis) ou pour un potentiel de location
-                indépendant.
+                Chaque chambre sera transformée en petite suite tout confort,
+                conçue pour accueillir étudiants, digital nomads, jeunes travailleurs
+                et tous ceux en quête d'un cadre de vie écologique et cosy.
               </p>
             </div>
 
