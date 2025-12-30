@@ -373,8 +373,6 @@ export default function Home() {
             <p className="text-foreground leading-relaxed">
               <strong className="text-accent">Note :</strong> Les visuels
               d'implantation pour les chambres sont en cours de développement.
-              Vous pourrez affiner le projet en fonction de vos besoins
-              spécifiques pour les kitchenettes et salles de bain.
             </p>
           </div>
         </div>
