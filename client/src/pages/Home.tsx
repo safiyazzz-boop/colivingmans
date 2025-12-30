@@ -52,7 +52,7 @@ const rooms: Room[] = [
       },
     ],
     details:
-      "Transformation d'une cuisine basique en espace moderne et fonctionnel. Façades gris foncé, plan de travail en bois clair. Équipée d'un évier, plaque de cuisson, four encastré, et espace pour générateur d'eau atmosphérique.",
+      "Transformation d'une cuisine basique en espace moderne et fonctionnel. Façades gris foncé, plan de travail en bois clair. Équipée d'un évier, plaque de cuisson, four encastré, et espace de tri des déchets et composteur électrique, avec cellier - buanderie attenante.",
   },
   {
     id: "sdb",
