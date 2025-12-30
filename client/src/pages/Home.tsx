@@ -26,7 +26,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SALON - Salon.webp",
+        src: "/images/SALON-avant-99K.webp",
       },
       {
         label: "Implantation finale",
@@ -34,7 +34,7 @@ const rooms: Room[] = [
       },
     ],
     details:
-      "Grand canapé d'angle en vert sage, table basse design, espace salle à manger pour 8 personnes. Ambiance moderne avec touches de bois clair et couleurs douces.",
+      "Transformation d'un salon vide avec murs beige en un espace lumineux et fonctionnel. Grand canapé d'angle en vert sage, table basse design, espace salle à manger pour 8 personnes. Ambiance moderne avec touches de bois clair et couleurs douces.",
   },
   {
     id: "cuisine",
