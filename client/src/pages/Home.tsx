@@ -521,7 +521,7 @@ export default function Home() {
             <div>
               <h3 className="font-bold text-foreground mb-3">Projet</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Présentation interactive de votre projet immobilier avec
+                Présentation interactive de ce projet immobilier innovant, avec
                 implantations détaillées et comparaisons avant/après.
               </p>
             </div>
