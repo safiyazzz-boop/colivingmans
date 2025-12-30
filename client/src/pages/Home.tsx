@@ -43,12 +43,16 @@ const rooms: Room[] = [
       "Cuisine fonctionnelle et esthétique intégrant des équipements modernes.",
     images: [
       {
-        label: "Implantation",
-        src: "/images/CUIS - implantation cuisine.png",
+        label: "État initial",
+        src: "/images/CUIS-avant.webp",
+      },
+      {
+        label: "Aménagement final",
+        src: "/images/CUIS-apres.webp",
       },
     ],
     details:
-      "Façades gris foncé, plan de travail en bois clair. Équipée d'un évier, plaque de cuisson, four encastré, et espace pour générateur d'eau atmosphérique.",
+      "Transformation d'une cuisine basique en espace moderne et fonctionnel. Façades gris foncé, plan de travail en bois clair. Équipée d'un évier, plaque de cuisson, four encastré, et espace pour générateur d'eau atmosphérique.",
   },
   {
     id: "sdb",
