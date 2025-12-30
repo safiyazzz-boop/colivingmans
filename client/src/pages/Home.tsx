@@ -394,7 +394,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-background border border-border rounded-lg p-8">
               <h3 className="text-2xl font-bold text-foreground mb-4">
                 Nettoyage des Parties Communes
@@ -414,6 +414,23 @@ export default function Home() {
               <p className="text-muted-foreground leading-relaxed">
                 Eau, électricité, internet, chauffage - tout est compris. Pas de surprise, une gestion simplifiée.
               </p>
+            </div>
+
+            <div className="bg-background border border-border rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-foreground mb-4">
+                Equipements Ecologiques
+              </h3>
+              <p className="text-foreground leading-relaxed mb-4">
+                Logement quasi autosuffisant en eau et électricité
+              </p>
+              <ul className="text-muted-foreground text-sm space-y-2">
+                <li>• Equipements A++ haute performance</li>
+                <li>• Panneaux solaires</li>
+                <li>• Récupérateurs d'eau de pluie</li>
+                <li>• Générateur atmosphérique d'eau</li>
+                <li>• Pommeau recyclage interne d'eau</li>
+                <li>• Composteur électrique</li>
+              </ul>
             </div>
           </div>
         </div>
