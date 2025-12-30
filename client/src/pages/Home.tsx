@@ -91,22 +91,22 @@ const rooms: Room[] = [
       "Transformation d'un espace vide en salle de sport complète. Rack de musculation, banc, haltères, vélo d'appartement. Sol en bois clair, bien éclairé par grandes fenêtres et vue sur la terrasse.",
   },
   {
-    id: "terrasse",
-    title: "Balcon Terrasse & Autonomie Énergétique",
+    id: "buanderie",
+    title: "Buanderie & Cellier",
     description:
-      "Espace optimisé pour l'autonomie énergétique avec panneaux solaires et production d'eau.",
+      "Espace fonctionnel pour le linge et le stockage, optimisé avec machines et étagères.",
     images: [
       {
-        label: "Implantation panneaux solaires",
-        src: "/images/SALON - Implantation panneaux solaires.png",
+        label: "État initial",
+        src: "/images/CEL-BUA-avant.webp",
       },
       {
-        label: "Vue terrasse",
-        src: "/images/vue terrasse.webp",
+        label: "Après : Machines & Cellier",
+        src: "/images/CEL-BUA-apres.png",
       },
     ],
     details:
-      "Panneaux solaires dissimulés derrière jardinière végétalisée. Générateur atmosphérique d'eau pour autonomie hydrique. Esthétique agréable et fonctionnelle.",
+      "Transformation d'une buanderie basique en espace optimisé. Machines à laver/sécher placées en perpendiculaire, frigo-congélateur, et étagères de cellier pour le stockage. Espace fonctionnel et bien organisé.",
   },
 ];
 
@@ -386,40 +386,118 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Additional Views */}
-      <section className="py-20 md:py-32 border-t border-border">
+      {/* Avantages du Coliving */}
+      <section className="py-20 md:py-32 border-t border-border bg-secondary/20">
         <div className="container">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12">
-            Vues Complémentaires
-          </h2>
+          <div className="max-w-3xl mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              Avantages du Coliving
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Un projet immobilier conçu pour le bien-vivre en communauté
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="group cursor-pointer relative overflow-hidden rounded-lg bg-gray-100">
-              <img
-                src="/images/SALON - vue salon - salle de sport.webp"
-                alt="Vue salon - salle de sport"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                style={{ aspectRatio: "16/9" }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
-                <h3 className="text-white text-lg font-semibold">
-                  Salon - Salle de Sport
-                </h3>
-              </div>
+            <div className="bg-background border border-border rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-foreground mb-4">
+                Nettoyage des Parties Communes
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                Un service de ménage professionnel s'occupe de l'entretien des espaces communs, vous permettant de profiter d'un environnement toujours propre et accueillant.
+              </p>
             </div>
 
-            <div className="group cursor-pointer relative overflow-hidden rounded-lg bg-gray-100">
-              <img
-                src="/images/SPORT - vue salle de sport - balcon : terrasse.webp"
-                alt="Vue salle de sport - balcon terrasse"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                style={{ aspectRatio: "16/9" }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
-                <h3 className="text-white text-lg font-semibold">
-                  Salle de Sport - Balcon/Terrasse
-                </h3>
-              </div>
+            <div className="bg-background border border-border rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-foreground mb-4">
+                Loyer Tout Inclus
+              </h3>
+              <p className="text-foreground leading-relaxed mb-4">
+                <strong>610€ / mois</strong>
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Eau, électricité, internet, chauffage - tout est compris. Pas de surprise, une gestion simplifiée.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Annonce du Logement */}
+      <section className="py-20 md:py-32 border-t border-border">
+        <div className="container">
+          <div className="max-w-3xl mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              Annonce du Logement
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Un emplacement idéal pour un projet immobilier moderne et durable
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-background border border-border rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-foreground mb-6">
+                Localisation Stratégique
+              </h3>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Gare :</strong> Moins de 10 min en voiture
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Lycée du Mans Sud :</strong> Accès facile
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Universités :</strong> Proximité des campus
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Parcs :</strong> Parc des Prairies de Funay, Parc de Bellevue, Parc Isaac Newton
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-background border border-border rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-foreground mb-6">
+                Caractéristiques du Projet
+              </h3>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Rénovation Complète :</strong> Isolation thermique (chanvre) et acoustique
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Parties Communes :</strong> SPA (sauna), grand salon lumineux, salle de sport
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Autonomie Énergétique :</strong> Panneaux solaires, générateur d'eau atmosphérique
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Loyer :</strong> 610€ / mois tout inclus
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
