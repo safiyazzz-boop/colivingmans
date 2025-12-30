@@ -266,23 +266,21 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="container py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-foreground">
-            Projet Immobilier
-          </h1>
+        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+        <div className="container flex items-center justify-between py-4">
+          <h1 className="text-2xl font-bold text-foreground">Coliving écoresponsable</h1>
           <div className="text-sm text-muted-foreground">
             Présentation Interactive
           </div>
         </div>
-      </nav>
+      </header>
 
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 bg-gradient-to-br from-background via-background to-secondary/20">
         <div className="container">
           <div className="max-w-3xl">
             <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight">
-              Un coliving écologique & cosy, au Mans
+              Un coliving écoresponsable & cosy, au Mans
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               Bienvenue dans un coliving où l'écologie rencontre la convivialité. Un espace pensé pour ceux qui cherchent plus qu'un logement : une communauté, une philosophie de vie, un engagement envers demain. Découvrez comment nous avons transformé chaque recoin en un havre de bien-être, où la technologie durable et l'authenticité cohabitent naturellement.
