@@ -539,7 +539,7 @@ export default function Home() {
               <ul className="text-muted-foreground text-sm space-y-2">
                 <li>Panneaux Solaires</li>
                 <li>Générateur d'Eau</li>
-                <li>Mini-Studios</li>
+                <li>Suites tout confort</li>
                 <li>Autonomie Énergétique</li>
               </ul>
             </div>
