@@ -106,7 +106,7 @@ const rooms: Room[] = [
       },
     ],
     details:
-      "Transformation d'une buanderie basique en espace optimisé. Machines à laver/sécher placées en perpendiculaire, frigo-congélateur, et étagères de cellier pour le stockage. Espace fonctionnel et bien organisé.",
+      "Transformation d'une buanderie basique en espace optimisé. Machines à laver/sécher et réfrigérateur-congélateur placés en perpendiculaire d'un linéaire d'étagères pour le stockage. Espace fonctionnel et bien organisé.",
   },
 ];
 
