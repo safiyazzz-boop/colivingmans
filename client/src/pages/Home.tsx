@@ -285,9 +285,7 @@ export default function Home() {
               Un coliving écologique & cosy, au Mans
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Découvrez l'implantation complète de votre projet immobilier,
-              avec des comparaisons avant/après et des espaces innovants
-              combinant bien-être, autonomie énergétique et fonctionnalité.
+              Bienvenue dans un coliving où l'écologie rencontre la convivialité. Un espace pensé pour ceux qui cherchent plus qu'un logement : une communauté, une philosophie de vie, un engagement envers demain. Découvrez comment nous avons transformé chaque recoin en un havre de bien-être, où la technologie durable et l'authenticité cohabitent naturellement.
             </p>
             <div className="flex gap-4">
               <a
