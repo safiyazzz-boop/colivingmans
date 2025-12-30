@@ -512,6 +512,92 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Idéalement Placé */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container">
+          <div className="max-w-3xl mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+              Idéalement Placé
+            </h2>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              À moins de 10 minutes de la gare TGV du Mans, à proximité des universités et écoles d'ingénieurs, et entouré de parcs et jardins naturels. Un emplacement stratégique pour les étudiants, digital nomads et jeunes travailleurs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Parcs et Jardins */}
+            <div className="group relative overflow-hidden rounded-lg">
+              <img
+                src="/images/parc-bellevue.jpg"
+                alt="Parc de Bellevue"
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                <h3 className="text-white font-bold text-lg">Parc de Bellevue</h3>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-lg">
+              <img
+                src="/images/parc-isaac-newton.jpg"
+                alt="Parc Isaac Newton"
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                <h3 className="text-white font-bold text-lg">Parc Isaac Newton</h3>
+              </div>
+            </div>
+
+            {/* Gare TGV */}
+            <div className="group relative overflow-hidden rounded-lg">
+              <img
+                src="/images/gare-tgv-mans.jpg"
+                alt="Gare TGV du Mans"
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                <h3 className="text-white font-bold text-lg">Gare TGV du Mans</h3>
+              </div>
+            </div>
+
+            {/* Lycée du Mans Sud */}
+            <div className="group relative overflow-hidden rounded-lg">
+              <img
+                src="/images/lycee-mans-sud.jpg"
+                alt="Lycée du Mans Sud"
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                <h3 className="text-white font-bold text-lg">Lycée du Mans Sud</h3>
+              </div>
+            </div>
+
+            {/* Universités */}
+            <div className="group relative overflow-hidden rounded-lg">
+              <img
+                src="/images/universite-mans.jpg"
+                alt="Université du Mans"
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                <h3 className="text-white font-bold text-lg">Université du Mans</h3>
+              </div>
+            </div>
+
+            {/* Parc des Prairies de Funay */}
+            <div className="group relative overflow-hidden rounded-lg">
+              <div className="w-full h-64 bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                <div className="text-center text-white">
+                  <p className="text-5xl mb-2">🌳</p>
+                  <p className="font-bold text-lg">Parc des Prairies</p>
+                  <p className="text-sm">de Funay</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-secondary/30 border-t border-border py-12 md:py-16">
         <div className="container">
