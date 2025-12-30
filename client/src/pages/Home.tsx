@@ -79,12 +79,16 @@ const rooms: Room[] = [
       "Espace dédié à l'activité physique avec équipements complets et lumière naturelle.",
     images: [
       {
-        label: "Implantation",
-        src: "/images/SPORT - implantation salle de sport.png",
+        label: "État initial",
+        src: "/images/SPORT-avant.webp",
+      },
+      {
+        label: "Implantation finale",
+        src: "/images/SPORT-apres.png",
       },
     ],
     details:
-      "Rack de musculation, banc, haltères, vélo d'appartement. Sol en bois clair, bien éclairé par grandes fenêtres.",
+      "Transformation d'un espace vide en salle de sport complète. Rack de musculation, banc, haltères, vélo d'appartement. Sol en bois clair, bien éclairé par grandes fenêtres et vue sur la terrasse.",
   },
   {
     id: "terrasse",
