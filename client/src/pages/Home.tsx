@@ -26,11 +26,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SALON-avant-99K.webp",
+        src: "/images/SALON-apres.jpg",
       },
       {
         label: "Implantation finale",
-        src: "/images/SALON-apres.jpg",
+        src: "/images/SALON-avant-99K.webp",
       },
     ],
     details:
@@ -44,11 +44,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CUIS-avant.webp",
+        src: "/images/CUIS-apres.webp",
       },
       {
         label: "Aménagement final",
-        src: "/images/CUIS-apres.webp",
+        src: "/images/CUIS-avant.webp",
       },
     ],
     details:
@@ -58,15 +58,15 @@ const rooms: Room[] = [
     id: "sdb",
     title: "Salle de Bain Principale & Sauna",
     description:
-      "Transformation d'une salle de bain classique en espace bien-être avec sauna et douche.",
+      "Salle de bain transformée en espace bien-être avec sauna et douche à l'italienne.",
     images: [
       {
         label: "État initial",
-        src: "/images/SDB-avant.webp",
+        src: "/images/SDB-apres.png",
       },
       {
-        label: "Après : Vue Sauna & Douche",
-        src: "/images/SDB-apres.png",
+        label: "Vue sauna",
+        src: "/images/SDB-avant.webp",
       },
     ],
     details:
@@ -76,15 +76,15 @@ const rooms: Room[] = [
     id: "sport",
     title: "Salle de Sport",
     description:
-      "Espace dédié à l'activité physique avec équipements complets et lumière naturelle.",
+      "Salle de sport équipée pour l'entraînement et le bien-être.",
     images: [
       {
         label: "État initial",
-        src: "/images/SPORT-avant.webp",
+        src: "/images/SPORT-apres.png",
       },
       {
-        label: "Implantation finale",
-        src: "/images/SPORT-apres.png",
+        label: "Salle équipée",
+        src: "/images/SPORT-avant.webp",
       },
     ],
     details:
@@ -94,15 +94,15 @@ const rooms: Room[] = [
     id: "buanderie",
     title: "Buanderie & Cellier",
     description:
-      "Espace fonctionnel pour le linge et le stockage, optimisé avec machines et étagères.",
+      "Espace de buanderie et cellier optimisé pour le stockage et le nettoyage.",
     images: [
       {
         label: "État initial",
-        src: "/images/CEL-BUA-avant.webp",
+        src: "/images/CEL-BUA-apres.png",
       },
       {
-        label: "Après : Machines & Cellier",
-        src: "/images/CEL-BUA-apres.png",
+        label: "Espace optimisé",
+        src: "/images/CEL-BUA-avant.webp",
       },
     ],
     details:
@@ -526,23 +526,23 @@ export default function Home() {
             {/* Parcs et Jardins */}
             <div className="group relative overflow-hidden rounded-lg">
               <img
-                src="/images/parc-bellevue.jpg"
-                alt="Parc de Bellevue"
+                src="/images/lac-sablons.webp"
+                alt="Lac des Sablons"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Parc de Bellevue</h3>
+                <h3 className="text-white font-bold text-lg">Lac des Sablons</h3>
               </div>
             </div>
 
             <div className="group relative overflow-hidden rounded-lg">
               <img
-                src="/images/parc-isaac-newton.jpg"
-                alt="Parc Isaac Newton"
+                src="/images/parc-mans.webp"
+                alt="Parc du Mans"
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Parc Isaac Newton</h3>
+                <h3 className="text-white font-bold text-lg">Parc du Mans</h3>
               </div>
             </div>
 
