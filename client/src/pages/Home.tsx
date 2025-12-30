@@ -62,11 +62,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SDB - salle de bain principale.webp",
+        src: "/images/SDB-avant.webp",
       },
       {
-        label: "Sauna et douche",
-        src: "/images/SDB- implantation salle de bain transformée en sauna.png",
+        label: "Après : Vue Sauna & Douche",
+        src: "/images/SDB-apres.png",
       },
     ],
     details:
