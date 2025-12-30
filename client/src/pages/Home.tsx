@@ -30,7 +30,7 @@ const rooms: Room[] = [
       },
       {
         label: "Implantation finale",
-        src: "/images/SALON - implantation salon.jpg",
+        src: "/images/SALON-apres.jpg",
       },
     ],
     details:
