@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React from "react";
 import { ChevronDown } from "lucide-react";
 
 /**
@@ -110,526 +110,432 @@ const rooms: Room[] = [
   },
 ];
 
-const BeforeAfterSlider = ({
-  beforeSrc,
-  afterSrc,
-  beforeLabel,
-  afterLabel,
-}: {
-  beforeSrc: string;
-  afterSrc: string;
-  beforeLabel: string;
-  afterLabel: string;
-}) => {
-  const [sliderPosition, setSliderPosition] = useState(50);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const container = e.currentTarget;
-    const rect = container.getBoundingClientRect();
-    const newPosition = ((e.clientX - rect.left) / rect.width) * 100;
-    setSliderPosition(Math.max(0, Math.min(100, newPosition)));
-  };
-
-  return (
-    <div
-      className="relative w-full overflow-hidden rounded-lg bg-gray-200 cursor-col-resize"
-      onMouseMove={handleMouseMove}
-      style={{ aspectRatio: "16/9" }}
-    >
-      {/* Before Image */}
-      <img
-        src={beforeSrc}
-        alt={beforeLabel}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-
-      {/* After Image */}
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={{ width: `${sliderPosition}%` }}
-      >
-        <img
-          src={afterSrc}
-          alt={afterLabel}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ width: `calc(100% / ${sliderPosition} * 100)` }}
-        />
-      </div>
-
-      {/* Slider Handle */}
-      <div
-        className="absolute top-0 bottom-0 w-1 bg-primary hover:w-2 transition-all"
-        style={{ left: `${sliderPosition}%` }}
-      >
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground rounded-full p-2 shadow-lg">
-          <ChevronDown className="w-4 h-4 rotate-90" />
-        </div>
-      </div>
-
-      {/* Labels */}
-      <div className="absolute top-4 left-4 bg-black/30 text-white px-3 py-1 rounded text-sm font-medium">
-        {beforeLabel}
-      </div>
-      <div className="absolute top-4 right-4 bg-black/30 text-white px-3 py-1 rounded text-sm font-medium">
-        {afterLabel}
-      </div>
-    </div>
-  );
-};
-
-const RoomCard = ({ room }: { room: Room }) => {
-  const [expandedImage, setExpandedImage] = useState<string | null>(null);
-
-  const hasBeforeAfter =
-    room.images.length === 2 &&
-    room.images[0].label.toLowerCase().includes("initial");
-
-  return (
-    <section className="py-16 md:py-24 border-b border-border last:border-b-0">
-      <div className="container">
-        {/* Header */}
-        <div className="mb-12 md:mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            {room.title}
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            {room.description}
-          </p>
-        </div>
-
-        {/* Images Section */}
-        <div className="mb-12">
-          {hasBeforeAfter ? (
-            <BeforeAfterSlider
-              beforeSrc={room.images[0].src}
-              afterSrc={room.images[1].src}
-              beforeLabel={room.images[0].label}
-              afterLabel={room.images[1].label}
-            />
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {room.images.map((image, idx) => (
-                <div
-                  key={idx}
-                  className="group cursor-pointer relative overflow-hidden rounded-lg bg-gray-100"
-                  style={{ aspectRatio: "16/9" }}
-                  onClick={() => setExpandedImage(image.src)}
-                >
-                  <img
-                    src={image.src}
-                    alt={image.label}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-                    <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium">
-                      Agrandir
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 bg-black/40 text-white px-3 py-1 rounded text-sm">
-                    {image.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Details */}
-        {room.details && (
-          <div className="bg-secondary/30 border border-border rounded-lg p-8 md:p-10">
-            <p className="text-base text-foreground leading-relaxed">
-              {room.details}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Lightbox */}
-      {expandedImage && (
-        <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 cursor-pointer"
-          onClick={() => setExpandedImage(null)}
-        >
-          <img
-            src={expandedImage}
-            alt="Expanded view"
-            className="max-w-4xl max-h-[90vh] object-contain rounded-lg"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
-    </section>
-  );
-};
-
 export default function Home() {
+  const [expandedRoom, setExpandedRoom] = React.useState<string | null>("salon");
+
   return (
-    <div className="min-h-screen bg-background">
-      {/* Navigation */}
-        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
-        <div className="container flex items-center justify-between py-4">
-          <h1 className="text-2xl font-bold text-foreground">Coliving écoresponsable</h1>
+    <div className="min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+        <div className="container flex items-center justify-between h-16">
+          <h1 className="text-2xl font-bold text-foreground">
+            Coliving écoresponsable
+          </h1>
           <div className="text-sm text-muted-foreground">
             Présentation Interactive
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-br from-background via-background to-secondary/20">
-        <div className="container">
-          <div className="max-w-3xl">
-            <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight">
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="py-20 md:py-32 bg-background">
+          <div className="container max-w-4xl">
+            <h2 className="text-5xl md:text-7xl font-bold text-foreground mb-8 leading-tight">
               Un coliving écoresponsable & cosy, au Mans
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+            </h2>
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12">
               Bienvenue dans un coliving où l'écologie rencontre la convivialité. Un espace pensé pour ceux qui cherchent plus qu'un logement : une communauté, une philosophie de vie, un engagement envers demain. Découvrez comment nous avons transformé chaque recoin en un havre de bien-être, où la technologie durable et l'authenticité cohabitent naturellement.
             </p>
-            <div className="flex gap-4">
-              <a
-                href="#salon"
-                className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:shadow-lg transition-shadow"
-              >
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity">
                 Découvrir
-              </a>
-              <a
-                href="#chambres"
-                className="inline-block border border-border text-foreground px-8 py-3 rounded-lg font-medium hover:bg-secondary/50 transition-colors"
-              >
-                Projet Chambres
-              </a>
+              </button>
+              <button className="px-8 py-4 border border-border text-foreground rounded-lg font-semibold hover:bg-secondary/50 transition-colors">
+                Project Chambres
+              </button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Rooms Sections */}
-      <main>
-        {rooms.map((room) => (
-          <RoomCard key={room.id} room={room} />
-        ))}
-      </main>
-
-      {/* Chambres Section */}
-      <section
-        id="chambres"
-        className="py-20 md:py-32 bg-secondary/20 border-t border-border"
-      >
-        <div className="container">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Projet des Chambres
+        {/* Rooms Section */}
+        <section className="py-16 md:py-24 bg-secondary/30">
+          <div className="container">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12">
+              Les Espaces
             </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Transformation ambitieuse en mini-studios autonomes
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Concept
-              </h3>
-              <p className="text-foreground leading-relaxed mb-4">
-                Chaque chambre sera transformée en petite suite tout confort,
-                conçue pour accueillir étudiants, digital nomads, jeunes travailleurs
-                et tous ceux en quête d'un cadre de vie écologique et cosy.
+            <div className="space-y-6">
+              {rooms.map((room) => (
+                <div
+                  key={room.id}
+                  className="border border-border rounded-lg overflow-hidden bg-background hover:shadow-lg transition-shadow"
+                >
+                  <button
+                    onClick={() =>
+                      setExpandedRoom(
+                        expandedRoom === room.id ? null : room.id
+                      )
+                    }
+                    className="w-full px-6 py-4 flex items-center justify-between hover:bg-secondary/50 transition-colors"
+                  >
+                    <div className="text-left">
+                      <h3 className="text-2xl font-bold text-foreground">
+                        {room.title}
+                      </h3>
+                      <p className="text-muted-foreground mt-1">
+                        {room.description}
+                      </p>
+                    </div>
+                    <ChevronDown
+                      className={`w-6 h-6 text-muted-foreground transition-transform ${
+                        expandedRoom === room.id ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {expandedRoom === room.id && (
+                    <div className="px-6 py-8 border-t border-border space-y-6">
+                      {/* Image Comparison Slider */}
+                      <div className="relative w-full h-96 rounded-lg overflow-hidden bg-muted">
+                        <img
+                          src={room.images[0].src}
+                          alt={room.images[0].label}
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-black/20 to-transparent flex items-end p-4">
+                            <span className="text-white font-semibold text-lg">
+                              {room.images[0].label}
+                            </span>
+                          </div>
+                          <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-black/20 to-transparent flex items-end justify-end p-4">
+                            <span className="text-white font-semibold text-lg">
+                              {room.images[1].label}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Slider Overlay */}
+                        <div
+                          className="absolute inset-y-0 left-1/2 w-1/2 overflow-hidden"
+                          style={{
+                            clipPath: "inset(0 0 0 0)",
+                          }}
+                        >
+                          <img
+                            src={room.images[1].src}
+                            alt={room.images[1].label}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            style={{
+                              width: "200%",
+                              marginLeft: "-50%",
+                            }}
+                          />
+                        </div>
+
+                        {/* Slider Handle */}
+                        <div className="absolute inset-y-0 left-1/2 w-1 bg-white/80 cursor-col-resize hover:bg-white transition-colors" />
+                      </div>
+
+                      {/* Details */}
+                      {room.details && (
+                        <p className="text-muted-foreground text-lg leading-relaxed">
+                          {room.details}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Chambres Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8">
+              Suites tout confort
+            </h2>
+            <p className="text-xl text-muted-foreground mb-8 max-w-3xl">
+              Chaque chambre sera transformée en petite suite tout confort. Destinées aux étudiants, digital nomads, jeunes travailleurs, et autres résidents en quête de vie communautaire responsable.
+            </p>
+            <div className="bg-secondary/50 border border-border rounded-lg p-6">
+              <p className="text-muted-foreground italic">
+                Les visuels d'implantation pour les chambres sont en cours de développement.
               </p>
             </div>
-
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Équipements
-              </h3>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Kitchenette :</strong> Coin cuisine compact avec
-                    évier, plaques et rangements
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Salle de Bain :</strong> Salle de bain privative
-                    dans chaque mini-studio
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Autonomie :</strong> Chaque espace totalement
-                    indépendant
-                  </span>
-                </li>
-              </ul>
-            </div>
           </div>
+        </section>
 
-          <div className="mt-12 p-8 bg-accent/10 border border-accent/30 rounded-lg">
-            <p className="text-foreground leading-relaxed">
-              <strong className="text-accent">Note :</strong> Les visuels
-              d'implantation pour les chambres sont en cours de développement.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Avantages du Coliving */}
-      <section className="py-20 md:py-32 border-t border-border bg-secondary/20">
-        <div className="container">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+        {/* Avantages du Coliving */}
+        <section className="py-16 md:py-24 bg-secondary/30">
+          <div className="container">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12">
               Avantages du Coliving
             </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Un projet immobilier conçu pour le bien-vivre en communauté
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Nettoyage des Parties Communes
-              </h3>
-              <p className="text-foreground leading-relaxed">
-                Un service de ménage professionnel s'occupe de l'entretien des espaces communs, vous permettant de profiter d'un environnement toujours propre et accueillant.
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Nettoyage */}
+              <div className="bg-background rounded-lg p-8 border border-border">
+                <h3 className="text-2xl font-bold text-foreground mb-4">
+                  🧹 Nettoyage des Parties Communes
+                </h3>
+                <p className="text-muted-foreground">
+                  Service de ménage professionnel pour les espaces partagés. Vous profitez d'un environnement toujours propre et bien entretenu.
+                </p>
+              </div>
+
+              {/* Loyer */}
+              <div className="bg-background rounded-lg p-8 border border-border">
+                <h3 className="text-2xl font-bold text-foreground mb-4">
+                  💰 Loyer Tout Inclus
+                </h3>
+                <p className="text-muted-foreground mb-4">
+                  <strong>610€ / mois</strong> incluant eau, électricité, internet, chauffage et nettoyage des parties communes.
+                </p>
+                <p className="text-muted-foreground text-sm">
+                  Aucun frais caché, budget transparent et prévisible.
+                </p>
+              </div>
+
+              {/* Écologie */}
+              <div className="bg-background rounded-lg p-8 border border-border">
+                <h3 className="text-2xl font-bold text-foreground mb-4">
+                  🌱 Équipements Écologiques
+                </h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Logement quasi autosuffisant en eau et électricité avec :
+                </p>
+                <ul className="text-muted-foreground text-sm space-y-2">
+                  <li>• Équipements A++ et panneaux solaires</li>
+                  <li>• Générateur atmosphérique d'eau</li>
+                  <li>• Récupérateur d'eau de pluie</li>
+                  <li>• Douche cyclique (70% d'économie)</li>
+                  <li>• Composteur électrique</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Écoresponsabilité & Autosuffisance */}
+        <section className="py-16 md:py-24 bg-secondary/30">
+          <div className="container">
+            <div className="max-w-3xl mb-12">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+                Écoresponsabilité & Autosuffisance
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                Au cœur de ce projet réside une philosophie simple mais profonde : concilier le confort moderne avec la responsabilité environnementale. Nous avons conçu chaque détail pour maximiser l'autosuffisance énergétique et hydrique, transformant ce coliving en un modèle de vie durable et conscient.
               </p>
             </div>
 
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Loyer Tout Inclus
-              </h3>
-              <p className="text-foreground leading-relaxed mb-4">
-                <strong>610€ / mois</strong>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+              {/* Panneaux Solaires */}
+              <div className="space-y-4">
+                <img
+                  src="/images/Captured'écran2025-12-30à13.38.26.png"
+                  alt="Panneaux solaires"
+                  className="w-full h-64 object-cover rounded-lg"
+                />
+                <h3 className="text-2xl font-bold text-foreground">
+                  Énergie Solaire
+                </h3>
+                <p className="text-muted-foreground">
+                  Panneaux solaires haute performance générant une électricité propre et renouvelable. Complétés par des appareils électroménagers classe A++ pour une consommation énergétique minimale.
+                </p>
+              </div>
+
+              {/* Générateur Atmosphérique & Récupération d'Eau */}
+              <div className="space-y-4">
+                <img
+                  src="/images/terrasseavecpanneuxetgénérateuratmosphériqued'eau.png"
+                  alt="Générateur atmosphérique d'eau"
+                  className="w-full h-64 object-cover rounded-lg"
+                />
+                <h3 className="text-2xl font-bold text-foreground">
+                  Autosuffisance Hydrique
+                </h3>
+                <p className="text-muted-foreground">
+                  Générateur atmosphérique d'eau, récupérateur d'eau de pluie connecté aux toilettes et machine à laver. Douche cyclique et pommeaux avec mousseurs pour réduire le débit jusqu'à 70%.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Douche Cyclique */}
+              <div className="space-y-4">
+                <img
+                  src="/images/douche-cyclique.jpg"
+                  alt="Douche cyclique"
+                  className="w-full h-64 object-cover rounded-lg"
+                />
+                <h3 className="text-2xl font-bold text-foreground">
+                  Douche Cyclique
+                </h3>
+                <p className="text-muted-foreground">
+                  Technologie française innovante réduisant la consommation d'eau et d'énergie de 70%. Confort préservé, impact environnemental divisé par trois.
+                </p>
+              </div>
+
+              {/* Gestion des Déchets */}
+              <div className="space-y-4">
+                <div className="w-full h-64 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <p className="text-5xl mb-2">♻️</p>
+                    <p className="font-bold text-lg">Gestion Durable</p>
+                  </div>
+                </div>
+                <h3 className="text-2xl font-bold text-foreground">
+                  Composteur Électrique
+                </h3>
+                <p className="text-muted-foreground">
+                  Composteur électrique en cuisine pour transformer les déchets organiques en engrais naturel. Espace de tri sélectif pour une gestion responsable des résidus.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 p-8 bg-background rounded-lg border border-border">
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                <strong>Le résultat :</strong> Un coliving quasi autosuffisant en eau et électricité, où chaque résident contribue naturellement à un mode de vie plus responsable. Pas de compromis sur le confort, mais une conscience claire que chaque geste compte pour demain.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Eau, électricité, internet, chauffage - tout est compris. Pas de surprise, une gestion simplifiée.
+            </div>
+          </div>
+        </section>
+
+        {/* Idéalement Placé */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container">
+            <div className="max-w-3xl mb-12">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+                Idéalement Placé
+              </h2>
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                À moins de 10 minutes de la gare TGV du Mans, à proximité des universités et écoles d'ingénieurs, et entouré de parcs et jardins naturels. Un emplacement stratégique pour les étudiants, digital nomads et jeunes travailleurs.
               </p>
             </div>
 
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Equipements Ecologiques
-              </h3>
-              <p className="text-foreground leading-relaxed mb-4">
-                Logement quasi autosuffisant en eau et électricité
-              </p>
-              <ul className="text-muted-foreground text-sm space-y-2">
-                <li>• Equipements A++ haute performance</li>
-                <li>• Panneaux solaires</li>
-                <li>• Récupérateurs d'eau de pluie</li>
-                <li>• Générateur atmosphérique d'eau</li>
-                <li>• Pommeau recyclage interne d'eau</li>
-                <li>• Composteur électrique</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Annonce du Logement */}
-      <section className="py-20 md:py-32 border-t border-border">
-        <div className="container">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Annonce du Logement
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Un emplacement idéal pour un projet immobilier moderne et durable
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-6">
-                Localisation Stratégique
-              </h3>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Gare :</strong> Moins de 10 min en voiture
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Lycée du Mans Sud :</strong> Accès facile
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Universités :</strong> Proximité des campus
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Parcs :</strong> Parc des Prairies de Funay, Parc de Bellevue, Parc Isaac Newton
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-background border border-border rounded-lg p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-6">
-                Caractéristiques du Projet
-              </h3>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Rénovation Complète :</strong> Isolation thermique (chanvre) et acoustique
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Parties Communes :</strong> SPA (sauna), grand salon lumineux, salle de sport
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Autonomie Énergétique :</strong> Panneaux solaires, générateur d'eau atmosphérique
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-primary font-bold mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Loyer :</strong> 610€ / mois tout inclus
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Idéalement Placé */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Idéalement Placé
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              À moins de 10 minutes de la gare TGV du Mans, à proximité des universités et écoles d'ingénieurs, et entouré de parcs et jardins naturels. Un emplacement stratégique pour les étudiants, digital nomads et jeunes travailleurs.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Parcs et Jardins */}
-            <div className="group relative overflow-hidden rounded-lg">
-              <img
-                src="/images/lac-sablons.webp"
-                alt="Lac des Sablons"
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Lac des Sablons</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Lac des Sablons */}
+              <div className="group relative overflow-hidden rounded-lg">
+                <img
+                  src="/images/lac-sablons.webp"
+                  alt="Lac des Sablons"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                  <h3 className="text-white font-bold text-lg">
+                    Lac des Sablons
+                  </h3>
+                </div>
               </div>
-            </div>
 
-            <div className="group relative overflow-hidden rounded-lg">
-              <img
-                src="/images/parc-mans.webp"
-                alt="Parc du Mans"
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Parc du Mans</h3>
+              {/* Parc du Mans */}
+              <div className="group relative overflow-hidden rounded-lg">
+                <img
+                  src="/images/parc-mans.webp"
+                  alt="Parc du Mans"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                  <h3 className="text-white font-bold text-lg">Parc du Mans</h3>
+                </div>
               </div>
-            </div>
 
-            {/* Gare TGV */}
-            <div className="group relative overflow-hidden rounded-lg">
-              <img
-                src="/images/gare-tgv-mans.jpg"
-                alt="Gare TGV du Mans"
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Gare TGV du Mans</h3>
+              {/* Gare TGV */}
+              <div className="group relative overflow-hidden rounded-lg">
+                <img
+                  src="/images/gare-tgv-mans.jpg"
+                  alt="Gare TGV du Mans"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                  <h3 className="text-white font-bold text-lg">
+                    Gare TGV du Mans
+                  </h3>
+                </div>
               </div>
-            </div>
 
-            {/* Lycée du Mans Sud */}
-            <div className="group relative overflow-hidden rounded-lg">
-              <img
-                src="/images/lycee-mans-sud.jpg"
-                alt="Lycée du Mans Sud"
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Lycée du Mans Sud</h3>
+              {/* Lycée du Mans Sud */}
+              <div className="group relative overflow-hidden rounded-lg">
+                <img
+                  src="/images/lycee-mans-sud.jpg"
+                  alt="Lycée du Mans Sud"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                  <h3 className="text-white font-bold text-lg">
+                    Lycée du Mans Sud
+                  </h3>
+                </div>
               </div>
-            </div>
 
-            {/* Universités */}
-            <div className="group relative overflow-hidden rounded-lg">
-              <img
-                src="/images/universite-mans.jpg"
-                alt="Université du Mans"
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <h3 className="text-white font-bold text-lg">Université du Mans</h3>
+              {/* Universités */}
+              <div className="group relative overflow-hidden rounded-lg">
+                <img
+                  src="/images/universite-mans.jpg"
+                  alt="Université du Mans"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                  <h3 className="text-white font-bold text-lg">
+                    Université du Mans
+                  </h3>
+                </div>
               </div>
-            </div>
 
-            {/* Parc des Prairies de Funay */}
-            <div className="group relative overflow-hidden rounded-lg">
-              <div className="w-full h-64 bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-                <div className="text-center text-white">
-                  <p className="text-5xl mb-2">🌳</p>
-                  <p className="font-bold text-lg">Parc des Prairies</p>
-                  <p className="text-sm">de Funay</p>
+              {/* Parc des Prairies de Funay */}
+              <div className="group relative overflow-hidden rounded-lg">
+                <div className="w-full h-64 bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <p className="text-5xl mb-2">🌳</p>
+                    <p className="font-bold text-lg">Parc des Prairies</p>
+                    <p className="text-sm">de Funay</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* Footer */}
       <footer className="bg-secondary/30 border-t border-border py-12 md:py-16">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            {/* Projet */}
             <div>
-              <h3 className="font-bold text-foreground mb-3">Projet</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Présentation interactive de ce projet immobilier innovant, avec
-                implantations détaillées et comparaisons avant/après.
+              <h3 className="text-lg font-bold text-foreground mb-4">Projet</h3>
+              <p className="text-muted-foreground">
+                Présentation interactive de ce projet immobilier innovant, avec implantations détaillées et comparaisons avant/après.
               </p>
             </div>
+
+            {/* Innovations */}
             <div>
-              <h3 className="font-bold text-foreground mb-3">Caractéristiques</h3>
-              <ul className="text-muted-foreground text-sm space-y-2">
-                <li>Salon & Salle à Manger</li>
-                <li>Cuisine Moderne</li>
+              <h3 className="text-lg font-bold text-foreground mb-4">
+                Innovations
+              </h3>
+              <ul className="text-muted-foreground space-y-2">
+                <li>Salon et Salle à Manger</li>
+                <li>Cuisine</li>
                 <li>Salle de Bain & Sauna</li>
                 <li>Salle de Sport</li>
+                <li>Suites tout confort</li>
+                <li>Buanderie & Cellier</li>
               </ul>
             </div>
+
+            {/* Engagement */}
             <div>
-              <h3 className="font-bold text-foreground mb-3">Innovations</h3>
-              <ul className="text-muted-foreground text-sm space-y-2">
-                <li>Panneaux Solaires</li>
-                <li>Générateur d'Eau</li>
-                <li>Suites tout confort</li>
-                <li>Autonomie Énergétique</li>
+              <h3 className="text-lg font-bold text-foreground mb-4">
+                Engagement
+              </h3>
+              <ul className="text-muted-foreground space-y-2">
+                <li>Écoresponsabilité</li>
+                <li>Autosuffisance énergétique</li>
+                <li>Autosuffisance hydrique</li>
+                <li>Confort & Bien-être</li>
+                <li>Communauté responsable</li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-border pt-8 text-center text-muted-foreground text-sm">
-            <p>
-              © 2025 Présentation Projet Immobilier. Tous droits réservés.
+          <div className="border-t border-border pt-8">
+            <p className="text-center text-muted-foreground text-sm">
+              © 2025 Coliving Écoresponsable au Mans. Tous droits réservés.
             </p>
           </div>
         </div>
@@ -637,3 +543,5 @@ export default function Home() {
     </div>
   );
 }
+
+
