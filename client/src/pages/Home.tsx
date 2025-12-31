@@ -258,14 +258,14 @@ export default function Home() {
                           alt={room.images[0].label}
                           className="absolute inset-0 w-full h-full object-cover"
                         />
-                        {/* Left label */}
-                        <div className="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-black/20 to-transparent flex items-end p-4 pointer-events-none">
+                        {/* Left label - Top */}
+                        <div className="absolute left-0 top-0 right-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start p-4 pointer-events-none">
                           <span className="text-white font-semibold text-lg">
                             {room.images[0].label}
                           </span>
                         </div>
-                        {/* Right label */}
-                        <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-black/20 to-transparent flex items-end justify-end p-4 pointer-events-none">
+                        {/* Right label - Top */}
+                        <div className="absolute right-0 top-0 left-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start justify-end p-4 pointer-events-none">
                           <span className="text-white font-semibold text-lg">
                             {room.images[1].label}
                           </span>
