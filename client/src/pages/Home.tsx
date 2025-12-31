@@ -110,8 +110,33 @@ const rooms: Room[] = [
   },
 ];
 
+interface SliderState {
+  [key: string]: number;
+}
+
 export default function Home() {
   const [expandedRoom, setExpandedRoom] = React.useState<string | null>("salon");
+  const [sliderPositions, setSliderPositions] = React.useState<SliderState>({
+    salon: 50,
+    cuisine: 50,
+    sdb: 50,
+    sport: 50,
+    buanderie: 50,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>, roomId: string) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    setSliderPositions((prev) => ({ ...prev, [roomId]: percentage }));
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>, roomId: string) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.touches[0].clientX - rect.left;
+    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    setSliderPositions((prev) => ({ ...prev, [roomId]: percentage }));
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -187,13 +212,17 @@ export default function Home() {
                   {expandedRoom === room.id && (
                     <div className="px-6 py-8 border-t border-border space-y-6">
                       {/* Image Comparison Slider */}
-                      <div className="relative w-full h-96 rounded-lg overflow-hidden bg-muted">
+                      <div
+                        className="relative w-full h-96 rounded-lg overflow-hidden bg-muted cursor-col-resize select-none"
+                        onMouseMove={(e) => handleMouseMove(e, room.id)}
+                        onTouchMove={(e) => handleTouchMove(e, room.id)}
+                      >
                         <img
                           src={room.images[0].src}
                           alt={room.images[0].label}
                           className="absolute inset-0 w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                           <div className="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-black/20 to-transparent flex items-end p-4">
                             <span className="text-white font-semibold text-lg">
                               {room.images[0].label}
@@ -208,9 +237,10 @@ export default function Home() {
 
                         {/* Slider Overlay */}
                         <div
-                          className="absolute inset-y-0 left-1/2 w-1/2 overflow-hidden"
+                          className="absolute inset-y-0 overflow-hidden"
                           style={{
-                            clipPath: "inset(0 0 0 0)",
+                            left: 0,
+                            width: `${sliderPositions[room.id]}%`,
                           }}
                         >
                           <img
@@ -218,14 +248,19 @@ export default function Home() {
                             alt={room.images[1].label}
                             className="absolute inset-0 w-full h-full object-cover"
                             style={{
-                              width: "200%",
-                              marginLeft: "-50%",
+                              width: `calc(100% / ${sliderPositions[room.id] / 100})`,
                             }}
                           />
                         </div>
 
                         {/* Slider Handle */}
-                        <div className="absolute inset-y-0 left-1/2 w-1 bg-white/80 cursor-col-resize hover:bg-white transition-colors" />
+                        <div
+                          className="absolute inset-y-0 w-1 bg-white/80 hover:bg-white transition-colors pointer-events-none"
+                          style={{
+                            left: `${sliderPositions[room.id]}%`,
+                            transform: "translateX(-50%)",
+                          }}
+                        />
                       </div>
 
                       {/* Details */}
