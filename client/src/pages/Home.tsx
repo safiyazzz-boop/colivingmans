@@ -261,6 +261,18 @@ export default function Home() {
                             transform: "translateX(-50%)",
                           }}
                         />
+                        
+                        {/* Slider Indicator */}
+                        <div
+                          className="absolute top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none"
+                          style={{
+                            left: `${sliderPositions[room.id]}%`,
+                            transform: "translate(-50%, -50%)",
+                          }}
+                        >
+                          <span className="text-white drop-shadow-lg text-sm font-semibold">◀</span>
+                          <span className="text-white drop-shadow-lg text-sm font-semibold">▶</span>
+                        </div>
                       </div>
 
                       {/* Details */}
