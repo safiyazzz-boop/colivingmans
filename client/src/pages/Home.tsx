@@ -114,6 +114,10 @@ interface SliderState {
   [key: string]: number;
 }
 
+interface DraggingState {
+  [key: string]: boolean;
+}
+
 export default function Home() {
   const [expandedRoom, setExpandedRoom] = React.useState<string | null>("salon");
   const [sliderPositions, setSliderPositions] = React.useState<SliderState>({
@@ -123,8 +127,31 @@ export default function Home() {
     sport: 50,
     buanderie: 50,
   });
+  const [dragging, setDragging] = React.useState<DraggingState>({
+    salon: false,
+    cuisine: false,
+    sdb: false,
+    sport: false,
+    buanderie: false,
+  });
+
+  const handleMouseDown = (roomId: string) => {
+    setDragging((prev) => ({ ...prev, [roomId]: true }));
+  };
+
+  const handleMouseUp = () => {
+    setDragging((prev) => ({
+      ...prev,
+      salon: false,
+      cuisine: false,
+      sdb: false,
+      sport: false,
+      buanderie: false,
+    }));
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>, roomId: string) => {
+    if (!dragging[roomId]) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -132,11 +159,17 @@ export default function Home() {
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>, roomId: string) => {
+    if (!dragging[roomId]) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.touches[0].clientX - rect.left;
     const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
     setSliderPositions((prev) => ({ ...prev, [roomId]: percentage }));
   };
+
+  React.useEffect(() => {
+    window.addEventListener("mouseup", handleMouseUp);
+    return () => window.removeEventListener("mouseup", handleMouseUp);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -213,26 +246,27 @@ export default function Home() {
                     <div className="px-6 py-8 border-t border-border space-y-6">
                       {/* Image Comparison Slider */}
                       <div
-                        className="relative w-full h-96 rounded-lg overflow-hidden bg-muted cursor-col-resize select-none"
+                        className="relative w-full h-96 rounded-lg overflow-hidden bg-muted select-none"
                         onMouseMove={(e) => handleMouseMove(e, room.id)}
                         onTouchMove={(e) => handleTouchMove(e, room.id)}
+                        style={{ cursor: dragging[room.id] ? "col-resize" : "grab" }}
                       >
                         <img
                           src={room.images[0].src}
                           alt={room.images[0].label}
                           className="absolute inset-0 w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <div className="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-black/20 to-transparent flex items-end p-4">
-                            <span className="text-white font-semibold text-lg">
-                              {room.images[0].label}
-                            </span>
-                          </div>
-                          <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-black/20 to-transparent flex items-end justify-end p-4">
-                            <span className="text-white font-semibold text-lg">
-                              {room.images[1].label}
-                            </span>
-                          </div>
+                        {/* Left label */}
+                        <div className="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-black/20 to-transparent flex items-end p-4 pointer-events-none">
+                          <span className="text-white font-semibold text-lg">
+                            {room.images[0].label}
+                          </span>
+                        </div>
+                        {/* Right label */}
+                        <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-black/20 to-transparent flex items-end justify-end p-4 pointer-events-none">
+                          <span className="text-white font-semibold text-lg">
+                            {room.images[1].label}
+                          </span>
                         </div>
 
                         {/* Slider Overlay */}
@@ -255,11 +289,13 @@ export default function Home() {
 
                         {/* Slider Handle */}
                         <div
-                          className="absolute inset-y-0 w-1 bg-white/80 hover:bg-white transition-colors pointer-events-none"
+                          className="absolute inset-y-0 w-1 bg-white/80 hover:bg-white transition-colors cursor-col-resize"
                           style={{
                             left: `${sliderPositions[room.id]}%`,
                             transform: "translateX(-50%)",
                           }}
+                          onMouseDown={() => handleMouseDown(room.id)}
+                          onTouchStart={() => handleMouseDown(room.id)}
                         />
                         
                         {/* Slider Indicator */}
