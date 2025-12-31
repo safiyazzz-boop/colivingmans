@@ -247,9 +247,11 @@ export default function Home() {
                       {/* Image Comparison Slider */}
                       <div
                         className="relative w-full h-96 rounded-lg overflow-hidden bg-muted select-none"
-                        onMouseMove={(e) => handleMouseMove(e, room.id)}
-                        onTouchMove={(e) => handleTouchMove(e, room.id)}
-                        style={{ cursor: dragging[room.id] ? "col-resize" : "grab" }}
+                        onMouseMove={(e) => dragging[room.id] && handleMouseMove(e, room.id)}
+                        onTouchMove={(e) => dragging[room.id] && handleTouchMove(e, room.id)}
+                        onMouseUp={handleMouseUp}
+                        onTouchEnd={handleMouseUp}
+                        style={{ cursor: dragging[room.id] ? "col-resize" : "default" }}
                       >
                         <img
                           src={room.images[0].src}
@@ -287,27 +289,21 @@ export default function Home() {
                           />
                         </div>
 
-                        {/* Slider Handle */}
+                        {/* Slider Handle + Indicator */}
                         <div
-                          className="absolute inset-y-0 w-1 bg-white/80 hover:bg-white transition-colors cursor-col-resize"
-                          style={{
-                            left: `${sliderPositions[room.id]}%`,
-                            transform: "translateX(-50%)",
-                          }}
-                          onMouseDown={() => handleMouseDown(room.id)}
-                          onTouchStart={() => handleMouseDown(room.id)}
-                        />
-                        
-                        {/* Slider Indicator */}
-                        <div
-                          className="absolute top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none"
+                          className="absolute top-1/2 -translate-y-1/2 flex items-center gap-1 cursor-grab active:cursor-grabbing"
                           style={{
                             left: `${sliderPositions[room.id]}%`,
                             transform: "translate(-50%, -50%)",
                           }}
+                          onMouseDown={() => handleMouseDown(room.id)}
+                          onTouchStart={() => handleMouseDown(room.id)}
                         >
-                          <span className="text-white drop-shadow-lg text-sm font-semibold">◀</span>
-                          <span className="text-white drop-shadow-lg text-sm font-semibold">▶</span>
+                          {/* Slider line */}
+                          <div className="absolute left-1/2 -translate-x-1/2 w-1 h-full bg-white/80 hover:bg-white transition-colors" />
+                          {/* Chevrons */}
+                          <span className="text-white drop-shadow-lg text-sm font-semibold relative z-10">◀</span>
+                          <span className="text-white drop-shadow-lg text-sm font-semibold relative z-10">▶</span>
                         </div>
                       </div>
 
