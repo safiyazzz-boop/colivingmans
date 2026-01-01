@@ -282,7 +282,12 @@ export default function Home() {
                           <img
                             src={room.images[1].src}
                             alt={room.images[1].label}
-                            className="absolute inset-0 w-full h-full object-cover"
+                            className="absolute inset-0 h-full object-cover"
+                            style={{
+                              left: 0,
+                              width: '100%',
+                              minWidth: '100%',
+                            }}
                           />
                         </div>
 
