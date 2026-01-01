@@ -47,7 +47,7 @@ const rooms: Room[] = [
         src: "/images/CUIS-apres.webp",
       },
       {
-        label: "Aménagement final",
+        label: "Implantation finale",
         src: "/images/CUIS-avant.webp",
       },
     ],
@@ -65,7 +65,7 @@ const rooms: Room[] = [
         src: "/images/SDB-apres.png",
       },
       {
-        label: "Vue sauna",
+        label: "Implantation finale",
         src: "/images/SDB-avant.webp",
       },
     ],
@@ -83,7 +83,7 @@ const rooms: Room[] = [
         src: "/images/SPORT-apres.png",
       },
       {
-        label: "Salle équipée",
+        label: "Implantation finale",
         src: "/images/SPORT-avant.webp",
       },
     ],
@@ -101,7 +101,7 @@ const rooms: Room[] = [
         src: "/images/CEL-BUA-apres.png",
       },
       {
-        label: "Espace optimisé",
+        label: "Implantation finale",
         src: "/images/CEL-BUA-avant.webp",
       },
     ],
