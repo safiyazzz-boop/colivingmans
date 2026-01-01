@@ -282,10 +282,7 @@ export default function Home() {
                           <img
                             src={room.images[1].src}
                             alt={room.images[1].label}
-                            className="h-full object-cover"
-                            style={{
-                              width: `${100 / (sliderPositions[room.id] / 100)}%`,
-                            }}
+                            className="absolute inset-0 w-full h-full object-cover"
                           />
                         </div>
 
