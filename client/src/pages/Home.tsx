@@ -257,6 +257,10 @@ export default function Home() {
                           src={room.images[0].src}
                           alt={room.images[0].label}
                           className="absolute inset-0 w-full h-full object-cover"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                          }}
                         />
                         {/* Left label - Top */}
                         <div className="absolute left-0 top-0 right-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start p-4 pointer-events-none z-20">
@@ -273,7 +277,7 @@ export default function Home() {
 
                         {/* Slider Overlay */}
                         <div
-                          className="absolute inset-y-0 overflow-hidden"
+                          className="absolute inset-0 overflow-hidden"
                           style={{
                             left: 0,
                             width: `${sliderPositions[room.id]}%`,
@@ -282,11 +286,11 @@ export default function Home() {
                           <img
                             src={room.images[1].src}
                             alt={room.images[1].label}
-                            className="absolute inset-0 h-full object-cover"
+                            className="absolute inset-0 w-full h-full object-cover"
                             style={{
                               left: 0,
                               width: '100%',
-                              minWidth: '100%',
+                              height: '100%',
                             }}
                           />
                         </div>
@@ -330,13 +334,25 @@ export default function Home() {
               Suites tout confort
             </h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl">
-              Chaque chambre sera transformée en petite suite tout confort. Destinées aux étudiants, digital nomads, jeunes travailleurs, et autres résidents en quête de vie communautaire responsable.
+              Chaque chambre sera transformée en petite suite tout confort avec mobilier escamotable selon le concept Ori Living. Destinées aux étudiants, digital nomads, jeunes travailleurs, et autres résidents en quête de vie communautaire responsable.
             </p>
-            <div className="bg-secondary/50 border border-border rounded-lg p-6">
-              <p className="text-muted-foreground italic">
-                Les visuels d'implantation pour les chambres sont en cours de développement.
+            <div className="bg-secondary/50 border border-border rounded-lg p-6 mb-8">
+              <p className="text-muted-foreground italic mb-4">
+                Découvrez le concept Ori Living : mobilier escamotable et dressing caché pour optimiser l'espace.
               </p>
+              <div className="relative w-full rounded-lg overflow-hidden" style={{ paddingBottom: '56.25%' }}>
+                <iframe
+                  src="https://player.vimeo.com/video/1134768462"
+                  className="absolute inset-0 w-full h-full"
+                  frameBorder="0"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
             </div>
+            <p className="text-muted-foreground">
+              Les visuels d'implantation détaillés pour les chambres sont en cours de développement.
+            </p>
           </div>
         </section>
 
