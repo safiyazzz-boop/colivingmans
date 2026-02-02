@@ -407,7 +407,7 @@ export default function Home() {
               {/* Panneaux Solaires */}
               <div className="space-y-4">
                 <img
-                  src="/images/Captured'écran2025-12-30à13.38.26.png"
+                  src="/images/SALON - Implantation panneaux solaires.png"
                   alt="Panneaux solaires"
                   className="w-full h-64 object-cover rounded-lg"
                 />
