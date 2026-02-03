@@ -438,7 +438,7 @@ export default function Home() {
               {/* Générateur Atmosphérique & Récupération d'Eau */}
               <div className="space-y-4">
                 <img
-                  src="/images/terrasseavecpanneuxetgénérateuratmosphériqued'eau.png"
+                  src="/images/generateur-atmospherique-eau.png"
                   alt="Générateur atmosphérique d'eau"
                   className="w-full h-64 object-cover rounded-lg"
                 />
