@@ -334,7 +334,7 @@ export default function Home() {
               Suites tout confort
             </h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl">
-              Chaque chambre sera transformée en petite suite tout confort avec mobilier escamotable selon le concept Ori Living. Destinées aux étudiants, digital nomads, jeunes travailleurs, et autres résidents en quête de vie communautaire responsable.
+              Chaque chambre sera transformée en petite suite tout confort avec mobilier escamotable. Destinées aux étudiants, digital nomads, jeunes travailleurs, et autres résidents en quête de vie communautaire responsable.
             </p>
             <div className="bg-secondary/50 border border-border rounded-lg p-6 mb-8">
               <p className="text-muted-foreground italic mb-4">
