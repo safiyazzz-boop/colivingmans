@@ -26,11 +26,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SALON-apres.jpg",
+        src: "/images/SALON-avant-99K.webp",
       },
       {
         label: "Implantation finale",
-        src: "/images/SALON-avant-99K.webp",
+        src: "/images/SALON-apres.jpg",
       },
     ],
     details:
@@ -44,11 +44,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/GndNiWAelQpsQIBg.webp",
+        src: "/images/CUIS-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "/images/CUIS-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/GndNiWAelQpsQIBg.webp",
       },
     ],
     details:
@@ -62,11 +62,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/XnjvQbOsZWspgpyS.png",
+        src: "/images/SDB-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "/images/SDB-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/XnjvQbOsZWspgpyS.png",
       },
     ],
     details:
@@ -80,11 +80,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/azdjWNPBVkGNaNXP.png",
+        src: "/images/SPORT-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "/images/SPORT-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/azdjWNPBVkGNaNXP.png",
       },
     ],
     details:
@@ -98,11 +98,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/KlfnBlGwnOAJzVOy.png",
+        src: "/images/CEL-BUA-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "/images/CEL-BUA-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/KlfnBlGwnOAJzVOy.png",
       },
     ],
     details:
