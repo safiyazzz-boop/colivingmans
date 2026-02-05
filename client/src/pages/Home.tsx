@@ -26,7 +26,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SALON-avant-99K.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/pflHNMuLdGovQAdG.webp",
       },
       {
         label: "Implantation finale",
@@ -44,7 +44,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CUIS-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/yjsrItWvwpSMSvvv.webp",
       },
       {
         label: "Implantation finale",
@@ -62,7 +62,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SDB-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/jTOrsiirydhqQUYO.webp",
       },
       {
         label: "Implantation finale",
@@ -80,7 +80,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SPORT-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/zMTVutmeoUTRvhnS.webp",
       },
       {
         label: "Implantation finale",
@@ -98,7 +98,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CEL-BUA-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/mNdvFKpzBIoLVHTu.webp",
       },
       {
         label: "Implantation finale",
