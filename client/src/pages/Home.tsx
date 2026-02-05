@@ -248,68 +248,56 @@ export default function Home() {
                       <div
                         className="relative w-full h-96 rounded-lg overflow-hidden bg-muted select-none"
                         onMouseMove={(e) => dragging[room.id] && handleMouseMove(e, room.id)}
+                        onMouseLeave={handleMouseUp}
                         onTouchMove={(e) => dragging[room.id] && handleTouchMove(e, room.id)}
                         onMouseUp={handleMouseUp}
                         onTouchEnd={handleMouseUp}
-                        style={{ cursor: dragging[room.id] ? "col-resize" : "default" }}
+                        style={{
+                          cursor: dragging[room.id] ? "col-resize" : "pointer",
+                          backgroundImage: `url(${room.images[0].src})`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                        }}
                       >
-                        <img
-                          src={room.images[0].src}
-                          alt={room.images[0].label}
-                          className="absolute inset-0 w-full h-full object-cover"
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                          }}
-                        />
-                        {/* Left label - Top */}
-                        <div className="absolute left-0 top-0 right-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start p-4 pointer-events-none z-20">
-                          <span className="text-white font-semibold text-lg">
+
+                        {/* Left label */}
+                        <div className="absolute left-4 top-4 z-20 pointer-events-none">
+                          <span className="text-white font-semibold text-lg drop-shadow-lg">
                             {room.images[0].label}
                           </span>
                         </div>
-                        {/* Right label - Top */}
-                        <div className="absolute right-0 top-0 left-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start justify-end p-4 pointer-events-none z-20">
-                          <span className="text-white font-semibold text-lg">
+                        
+                        {/* Right label */}
+                        <div className="absolute right-4 top-4 z-20 pointer-events-none">
+                          <span className="text-white font-semibold text-lg drop-shadow-lg">
                             {room.images[1].label}
                           </span>
                         </div>
 
-                        {/* Slider Overlay */}
+                        {/* Overlay Image */}
                         <div
                           className="absolute inset-0 overflow-hidden"
                           style={{
-                            left: 0,
                             width: `${sliderPositions[room.id]}%`,
+                            backgroundImage: `url(${room.images[1].src})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
                           }}
-                        >
-                          <img
-                            src={room.images[1].src}
-                            alt={room.images[1].label}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            style={{
-                              left: 0,
-                              width: '100%',
-                              height: '100%',
-                            }}
-                          />
-                        </div>
+                        />
 
-                        {/* Slider Handle + Indicator */}
+                        {/* Slider Handle */}
                         <div
-                          className="absolute top-1/2 -translate-y-1/2 flex items-center gap-1 cursor-grab active:cursor-grabbing"
+                          className="absolute top-0 bottom-0 w-1 bg-white/90 cursor-grab active:cursor-grabbing"
                           style={{
                             left: `${sliderPositions[room.id]}%`,
-                            transform: "translate(-50%, -50%)",
+                            transform: 'translateX(-50%)',
                           }}
                           onMouseDown={() => handleMouseDown(room.id)}
                           onTouchStart={() => handleMouseDown(room.id)}
                         >
-                          {/* Slider line */}
-                          <div className="absolute left-1/2 -translate-x-1/2 w-1 h-full bg-white/80 hover:bg-white transition-colors" />
-                          {/* Chevrons */}
-                          <span className="text-white drop-shadow-lg text-sm font-semibold relative z-10">◀</span>
-                          <span className="text-white drop-shadow-lg text-sm font-semibold relative z-10">▶</span>
+                          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-0 bg-white rounded-full p-3 shadow-lg">
+                            <span className="text-gray-800 text-xs font-bold">◀ ▶</span>
+                          </div>
                         </div>
                       </div>
 
