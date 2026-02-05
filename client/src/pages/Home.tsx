@@ -26,11 +26,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/vnZWsRevNRtSwJIX.webp",
+        src: "/images/SALON-apres.jpg",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/uhtmhJmSxrHdfHLh.png",
+        src: "/images/SALON-avant-99K.webp",
       },
     ],
     details:
@@ -44,11 +44,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/jMDiHpmlWtJFMKYR.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/GndNiWAelQpsQIBg.webp",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/puXIvrFlXzGhZxfb.png",
+        src: "/images/CUIS-avant.webp",
       },
     ],
     details:
@@ -62,11 +62,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/BPVZqWzSsbiNKpvV.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/XnjvQbOsZWspgpyS.png",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/XnjvQbOsZWspgpyS.png",
+        src: "/images/SDB-avant.webp",
       },
     ],
     details:
@@ -80,11 +80,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/WclqxwkmgYxswBxd.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/azdjWNPBVkGNaNXP.png",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/TLdAnDdmpkToImvB.png",
+        src: "/images/SPORT-avant.webp",
       },
     ],
     details:
@@ -98,11 +98,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/hULoEjZQHQNuUoor.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/KlfnBlGwnOAJzVOy.png",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/KlfnBlGwnOAJzVOy.png",
+        src: "/images/CEL-BUA-avant.webp",
       },
     ],
     details:
@@ -251,14 +251,17 @@ export default function Home() {
                         onTouchMove={(e) => dragging[room.id] && handleTouchMove(e, room.id)}
                         onMouseUp={handleMouseUp}
                         onTouchEnd={handleMouseUp}
-                        style={{
-                          cursor: dragging[room.id] ? "col-resize" : "default",
-                          backgroundImage: `url(${room.images[0].src})`,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                        }}
+                        style={{ cursor: dragging[room.id] ? "col-resize" : "default" }}
                       >
-
+                        <img
+                          src={room.images[0].src}
+                          alt={room.images[0].label}
+                          className="absolute inset-0 w-full h-full object-cover"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                          }}
+                        />
                         {/* Left label - Top */}
                         <div className="absolute left-0 top-0 right-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start p-4 pointer-events-none z-20">
                           <span className="text-white font-semibold text-lg">
@@ -277,14 +280,20 @@ export default function Home() {
                           className="absolute inset-0 overflow-hidden"
                           style={{
                             left: 0,
-                            top: 0,
                             width: `${sliderPositions[room.id]}%`,
-                            height: '100%',
-                            backgroundImage: `url(${room.images[1].src})`,
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
                           }}
-                        />
+                        >
+                          <img
+                            src={room.images[1].src}
+                            alt={room.images[1].label}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            style={{
+                              left: 0,
+                              width: '100%',
+                              height: '100%',
+                            }}
+                          />
+                        </div>
 
                         {/* Slider Handle + Indicator */}
                         <div
