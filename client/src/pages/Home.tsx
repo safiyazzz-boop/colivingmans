@@ -44,7 +44,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CUIS-apres.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/GndNiWAelQpsQIBg.webp",
       },
       {
         label: "Implantation finale",
@@ -62,7 +62,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SDB-apres.png",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/XnjvQbOsZWspgpyS.png",
       },
       {
         label: "Implantation finale",
@@ -80,7 +80,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SPORT-apres.png",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/azdjWNPBVkGNaNXP.png",
       },
       {
         label: "Implantation finale",
@@ -98,7 +98,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CEL-BUA-apres.png",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/KlfnBlGwnOAJzVOy.png",
       },
       {
         label: "Implantation finale",
@@ -423,7 +423,7 @@ export default function Home() {
               {/* Panneaux Solaires */}
               <div className="space-y-4">
                 <img
-                  src="/images/SALON - Implantation panneaux solaires.png"
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/uhtmhJmSxrHdfHLh.png"
                   alt="Panneaux solaires"
                   className="w-full h-64 object-cover rounded-lg"
                 />
@@ -438,7 +438,7 @@ export default function Home() {
               {/* Générateur Atmosphérique & Récupération d'Eau */}
               <div className="space-y-4">
                 <img
-                  src="/images/generateur-atmospherique-eau.png"
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/WpQHhpyiOAOPTpQX.png"
                   alt="Générateur atmosphérique d'eau"
                   className="w-full h-64 object-cover rounded-lg"
                 />
