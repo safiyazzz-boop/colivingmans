@@ -26,7 +26,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/pflHNMuLdGovQAdG.webp",
+        src: "/images/SALON-avant-99K.webp",
       },
       {
         label: "Implantation finale",
@@ -44,11 +44,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/yjsrItWvwpSMSvvv.webp",
+        src: "/images/CUIS-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/GndNiWAelQpsQIBg.webp",
+        src: "/images/CUIS-apres.webp",
       },
     ],
     details:
@@ -62,11 +62,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/jTOrsiirydhqQUYO.webp",
+        src: "/images/SDB-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/XnjvQbOsZWspgpyS.png",
+        src: "/images/SDB-apres.png",
       },
     ],
     details:
@@ -80,11 +80,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/zMTVutmeoUTRvhnS.webp",
+        src: "/images/SPORT-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/azdjWNPBVkGNaNXP.png",
+        src: "/images/SPORT-apres.png",
       },
     ],
     details:
@@ -98,11 +98,11 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/mNdvFKpzBIoLVHTu.webp",
+        src: "/images/CEL-BUA-avant.webp",
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/KlfnBlGwnOAJzVOy.png",
+        src: "/images/CEL-BUA-apres.png",
       },
     ],
     details:
@@ -248,56 +248,70 @@ export default function Home() {
                       <div
                         className="relative w-full h-96 rounded-lg overflow-hidden bg-muted select-none"
                         onMouseMove={(e) => dragging[room.id] && handleMouseMove(e, room.id)}
-                        onMouseLeave={handleMouseUp}
                         onTouchMove={(e) => dragging[room.id] && handleTouchMove(e, room.id)}
                         onMouseUp={handleMouseUp}
                         onTouchEnd={handleMouseUp}
-                        style={{
-                          cursor: dragging[room.id] ? "col-resize" : "pointer",
-                          backgroundImage: `url(${room.images[0].src})`,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                        }}
+                        style={{ cursor: dragging[room.id] ? "col-resize" : "default" }}
                       >
-
-                        {/* Left label */}
-                        <div className="absolute left-4 top-4 z-20 pointer-events-none">
-                          <span className="text-white font-semibold text-lg drop-shadow-lg">
+                        <img
+                          // Base image = right side (Implantation finale)
+                          src={room.images[1].src}
+                          alt={room.images[1].label}
+                          className="absolute inset-0 w-full h-full object-cover"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                          }}
+                        />
+                        {/* Left label - Top */}
+                        <div className="absolute left-0 top-0 right-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start p-4 pointer-events-none z-20">
+                          <span className="text-white font-semibold text-lg">
                             {room.images[0].label}
                           </span>
                         </div>
-                        
-                        {/* Right label */}
-                        <div className="absolute right-4 top-4 z-20 pointer-events-none">
-                          <span className="text-white font-semibold text-lg drop-shadow-lg">
+                        {/* Right label - Top */}
+                        <div className="absolute right-0 top-0 left-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start justify-end p-4 pointer-events-none z-20">
+                          <span className="text-white font-semibold text-lg">
                             {room.images[1].label}
                           </span>
                         </div>
 
-                        {/* Overlay Image */}
+                        {/* Slider Overlay */}
                         <div
                           className="absolute inset-0 overflow-hidden"
                           style={{
+                            left: 0,
                             width: `${sliderPositions[room.id]}%`,
-                            backgroundImage: `url(${room.images[1].src})`,
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
                           }}
-                        />
+                        >
+                          <img
+                            // Overlay image = left side (État initial)
+                            src={room.images[0].src}
+                            alt={room.images[0].label}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            style={{
+                              left: 0,
+                              width: '100%',
+                              height: '100%',
+                            }}
+                          />
+                        </div>
 
-                        {/* Slider Handle */}
+                        {/* Slider Handle + Indicator */}
                         <div
-                          className="absolute top-0 bottom-0 w-1 bg-white/90 cursor-grab active:cursor-grabbing"
+                          className="absolute top-1/2 -translate-y-1/2 flex items-center gap-1 cursor-grab active:cursor-grabbing"
                           style={{
                             left: `${sliderPositions[room.id]}%`,
-                            transform: 'translateX(-50%)',
+                            transform: "translate(-50%, -50%)",
                           }}
                           onMouseDown={() => handleMouseDown(room.id)}
                           onTouchStart={() => handleMouseDown(room.id)}
                         >
-                          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-0 bg-white rounded-full p-3 shadow-lg">
-                            <span className="text-gray-800 text-xs font-bold">◀ ▶</span>
-                          </div>
+                          {/* Slider line */}
+                          <div className="absolute left-1/2 -translate-x-1/2 w-1 h-full bg-white/80 hover:bg-white transition-colors" />
+                          {/* Chevrons */}
+                          <span className="text-white drop-shadow-lg text-sm font-semibold relative z-10">◀</span>
+                          <span className="text-white drop-shadow-lg text-sm font-semibold relative z-10">▶</span>
                         </div>
                       </div>
 
@@ -411,7 +425,7 @@ export default function Home() {
               {/* Panneaux Solaires */}
               <div className="space-y-4">
                 <img
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/uhtmhJmSxrHdfHLh.png"
+                  src="/images/SALON - Implantation panneaux solaires.png"
                   alt="Panneaux solaires"
                   className="w-full h-64 object-cover rounded-lg"
                 />
@@ -426,7 +440,7 @@ export default function Home() {
               {/* Générateur Atmosphérique & Récupération d'Eau */}
               <div className="space-y-4">
                 <img
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/WpQHhpyiOAOPTpQX.png"
+                  src="/images/generateur-atmospherique-eau.png"
                   alt="Générateur atmosphérique d'eau"
                   className="w-full h-64 object-cover rounded-lg"
                 />
