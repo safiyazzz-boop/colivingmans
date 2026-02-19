@@ -26,7 +26,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SALON-avant-99K.webp",
+        src: "/images/SALON - implantation salon.jpg",
       },
       {
         label: "Implantation finale",
@@ -270,21 +270,17 @@ export default function Home() {
                           </span>
                         </div>
 
-                        {/* Slider Overlay */}
+                        {/* Slider Overlay - Using clip-path to avoid zoom */}
                         <div
-                          className="absolute inset-0 overflow-hidden pointer-events-none"
+                          className="absolute inset-0 pointer-events-none"
                           style={{
-                            left: 0,
-                            width: `${sliderPositions[room.id]}%`,
+                            clipPath: `inset(0 ${100 - sliderPositions[room.id]}% 0 0)`,
                           }}
                         >
                           <img
                             src={room.images[0].src}
                             alt={room.images[0].label}
                             className="absolute inset-0 w-full h-full object-cover"
-                            style={{
-                              width: `${100 / (sliderPositions[room.id] / 100)}%`,
-                            }}
                           />
                         </div>
 
