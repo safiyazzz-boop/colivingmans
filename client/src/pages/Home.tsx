@@ -199,9 +199,7 @@ export default function Home() {
               <button className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity">
                 Découvrir
               </button>
-              <button className="px-8 py-4 border border-border text-foreground rounded-lg font-semibold hover:bg-secondary/50 transition-colors">
-                Project Chambres
-              </button>
+
             </div>
           </div>
         </section>
@@ -254,13 +252,10 @@ export default function Home() {
                         style={{ cursor: dragging[room.id] ? "col-resize" : "default" }}
                       >
                         {/* Base image = right side (Implantation finale) */}
-                        <div
-                          className="absolute inset-0 w-full h-full"
-                          style={{
-                            backgroundImage: `url('${room.images[1].src}')`,
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                          }}
+                        <img
+                          src={room.images[1].src}
+                          alt={room.images[1].label}
+                          className="absolute inset-0 w-full h-full object-cover"
                         />
                         {/* Left label - Top */}
                         <div className="absolute left-0 top-0 right-1/2 bg-gradient-to-b from-black/30 to-transparent flex items-start p-4 pointer-events-none z-20">
@@ -277,18 +272,18 @@ export default function Home() {
 
                         {/* Slider Overlay */}
                         <div
-                          className="absolute inset-0 overflow-hidden"
+                          className="absolute inset-0 overflow-hidden pointer-events-none"
                           style={{
                             left: 0,
                             width: `${sliderPositions[room.id]}%`,
                           }}
                         >
-                          <div
-                            className="absolute inset-0 w-full h-full"
+                          <img
+                            src={room.images[0].src}
+                            alt={room.images[0].label}
+                            className="absolute inset-0 w-full h-full object-cover"
                             style={{
-                              backgroundImage: `url('${room.images[0].src}')`,
-                              backgroundSize: 'cover',
-                              backgroundPosition: 'center',
+                              width: `${100 / (sliderPositions[room.id] / 100)}%`,
                             }}
                           />
                         </div>
