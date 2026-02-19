@@ -44,7 +44,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CUIS-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/yjsrItWvwpSMSvvv.webp",
       },
       {
         label: "Implantation finale",
@@ -62,7 +62,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SDB-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/jTOrsiirydhqQUYO.webp",
       },
       {
         label: "Implantation finale",
@@ -80,7 +80,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SPORT-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/zMTVutmeoUTRvhnS.webp",
       },
       {
         label: "Implantation finale",
@@ -98,7 +98,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/CEL-BUA-avant.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/mNdvFKpzBIoLVHTu.webp",
       },
       {
         label: "Implantation finale",
@@ -291,7 +291,7 @@ export default function Home() {
                             className="absolute inset-0 w-full h-full object-cover"
                             style={{
                               left: 0,
-                              width: '100%',
+                              width: `${100 / (sliderPositions[room.id] / 100)}%`,
                               height: '100%',
                             }}
                           />
@@ -424,26 +424,28 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
               {/* Panneaux Solaires */}
               <div className="space-y-4">
-                <img
-                  src="/images/SALON - Implantation panneaux solaires.png"
-                  alt="Panneaux solaires"
-                  className="w-full h-64 object-cover rounded-lg"
-                />
+                <div className="w-full h-64 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <p className="text-5xl mb-2">☀️</p>
+                    <p className="font-bold text-lg">Panneaux Solaires</p>
+                  </div>
+                </div>
                 <h3 className="text-2xl font-bold text-foreground">
                   Énergie Solaire
                 </h3>
                 <p className="text-muted-foreground">
-                  Panneaux solaires haute performance générant une électricité propre et renouvelable. Complétés par des appareils électroménagers classe A++ pour une consommation énergétique minimale.
+                  Panneaux solaires haute performance générant une électricité propre et renouvelable. Completés par des appareils électroménagers classe A++ pour une consommation énergétique minimale.
                 </p>
               </div>
 
               {/* Générateur Atmosphérique & Récupération d'Eau */}
               <div className="space-y-4">
-                <img
-                  src="/images/generateur-atmospherique-eau.png"
-                  alt="Générateur atmosphérique d'eau"
-                  className="w-full h-64 object-cover rounded-lg"
-                />
+                <div className="w-full h-64 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <p className="text-5xl mb-2">💧</p>
+                    <p className="font-bold text-lg">Générateur d'Eau</p>
+                  </div>
+                </div>
                 <h3 className="text-2xl font-bold text-foreground">
                   Autosuffisance Hydrique
                 </h3>
@@ -501,19 +503,23 @@ export default function Home() {
               <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
                 Idéalement Placé
               </h2>
-              <p className="text-xl text-muted-foreground leading-relaxed">
+              <p className="text-xl text-muted-foreground leading-relaxed mb-6">
                 À moins de 10 minutes de la gare TGV du Mans, à proximité des universités et écoles d'ingénieurs, et entouré de parcs et jardins naturels. Un emplacement stratégique pour les étudiants, digital nomads et jeunes travailleurs.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                <strong>Accès aux études supérieures :</strong> Le coliving est situé à proximité immédiate des principaux établissements d'enseignement supérieur du Mans (Université du Maine, écoles d'ingénieurs, instituts de formation). <strong>Transports :</strong> À seulement 5 minutes à pied du T1 (tramway), offrant une connexion directe vers le centre-ville et les zones d'études, de travail et de loisirs.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Lac des Sablons */}
               <div className="group relative overflow-hidden rounded-lg">
-                <img
-                  src="/images/lac-sablons.webp"
-                  alt="Lac des Sablons"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                <div className="w-full h-64 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <p className="text-5xl mb-2">💧</p>
+                    <p className="font-bold text-lg">Lac des Sablons</p>
+                  </div>
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
                   <h3 className="text-white font-bold text-lg">
                     Lac des Sablons
@@ -523,11 +529,12 @@ export default function Home() {
 
               {/* Parc du Mans */}
               <div className="group relative overflow-hidden rounded-lg">
-                <img
-                  src="/images/parc-mans.webp"
-                  alt="Parc du Mans"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                <div className="w-full h-64 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <p className="text-5xl mb-2">🌳</p>
+                    <p className="font-bold text-lg">Parc du Mans</p>
+                  </div>
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
                   <h3 className="text-white font-bold text-lg">Parc du Mans</h3>
                 </div>
