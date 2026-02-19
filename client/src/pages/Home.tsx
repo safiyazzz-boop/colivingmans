@@ -246,21 +246,20 @@ export default function Home() {
                     <div className="px-6 py-8 border-t border-border space-y-6">
                       {/* Image Comparison Slider */}
                       <div
-                        className="relative w-full h-96 rounded-lg overflow-hidden bg-muted select-none"
+                        className="relative w-full aspect-video bg-gray-200 rounded-lg overflow-hidden"
                         onMouseMove={(e) => dragging[room.id] && handleMouseMove(e, room.id)}
                         onTouchMove={(e) => dragging[room.id] && handleTouchMove(e, room.id)}
                         onMouseUp={handleMouseUp}
                         onTouchEnd={handleMouseUp}
                         style={{ cursor: dragging[room.id] ? "col-resize" : "default" }}
                       >
-                        <img
-                          // Base image = right side (Implantation finale)
-                          src={room.images[1].src}
-                          alt={room.images[1].label}
-                          className="absolute inset-0 w-full h-full object-cover"
+                        {/* Base image = right side (Implantation finale) */}
+                        <div
+                          className="absolute inset-0 w-full h-full"
                           style={{
-                            width: '100%',
-                            height: '100%',
+                            backgroundImage: `url('${room.images[1].src}')`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
                           }}
                         />
                         {/* Left label - Top */}
@@ -284,15 +283,12 @@ export default function Home() {
                             width: `${sliderPositions[room.id]}%`,
                           }}
                         >
-                          <img
-                            // Overlay image = left side (État initial)
-                            src={room.images[0].src}
-                            alt={room.images[0].label}
-                            className="absolute inset-0 w-full h-full object-cover"
+                          <div
+                            className="absolute inset-0 w-full h-full"
                             style={{
-                              left: 0,
-                              width: '100%',
-                              height: '100%',
+                              backgroundImage: `url('${room.images[0].src}')`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
                             }}
                           />
                         </div>
