@@ -48,7 +48,7 @@ const rooms: Room[] = [
       },
       {
         label: "Implantation finale",
-        src: "/images/CUIS-apres.webp",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/nGrvOGTqsdVTcBfi.png",
       },
     ],
     details:
@@ -66,7 +66,7 @@ const rooms: Room[] = [
       },
       {
         label: "Implantation finale",
-        src: "/images/SDB-apres.png",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/xHxVNNFdjFFFBVxd.png",
       },
     ],
     details:
@@ -84,7 +84,7 @@ const rooms: Room[] = [
       },
       {
         label: "Implantation finale",
-        src: "/images/SPORT-apres.png",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/LqzhUvqUZmHNfvCz.png",
       },
     ],
     details:
@@ -102,7 +102,7 @@ const rooms: Room[] = [
       },
       {
         label: "Implantation finale",
-        src: "/images/CEL-BUA-apres.png",
+        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/xHxVNNFdjFFFBVxd.png",
       },
     ],
     details:
@@ -291,7 +291,7 @@ export default function Home() {
                             className="absolute inset-0 w-full h-full object-cover"
                             style={{
                               left: 0,
-                              width: `${100 / (sliderPositions[room.id] / 100)}%`,
+                              width: '100%',
                               height: '100%',
                             }}
                           />
@@ -514,12 +514,11 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Lac des Sablons */}
               <div className="group relative overflow-hidden rounded-lg">
-                <div className="w-full h-64 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <p className="text-5xl mb-2">💧</p>
-                    <p className="font-bold text-lg">Lac des Sablons</p>
-                  </div>
-                </div>
+                <img
+                  src="/images/lac-sablons.webp"
+                  alt="Lac des Sablons"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
                   <h3 className="text-white font-bold text-lg">
                     Lac des Sablons
@@ -529,12 +528,11 @@ export default function Home() {
 
               {/* Parc du Mans */}
               <div className="group relative overflow-hidden rounded-lg">
-                <div className="w-full h-64 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <p className="text-5xl mb-2">🌳</p>
-                    <p className="font-bold text-lg">Parc du Mans</p>
-                  </div>
-                </div>
+                <img
+                  src="/images/parc-mans.webp"
+                  alt="Parc du Mans"
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
                   <h3 className="text-white font-bold text-lg">Parc du Mans</h3>
                 </div>
