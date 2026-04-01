@@ -26,7 +26,7 @@ const rooms: Room[] = [
     images: [
       {
         label: "État initial",
-        src: "/images/SALON - implantation salon.jpg",
+        src: "/images/SALON-implantation-salon.jpg",
       },
       {
         label: "Implantation finale",
@@ -66,7 +66,7 @@ const rooms: Room[] = [
       },
       {
         label: "Implantation finale",
-        src: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663255828755/xHxVNNFdjFFFBVxd.png",
+        src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663255828755/Cfp6Kk4axja7E4c9VAduaK/SDB-implantation-salle-de-bain_bc65e509.png",
       },
     ],
     details:
